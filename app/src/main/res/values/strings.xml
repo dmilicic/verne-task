@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">Weather</string>
+
+    <string name="search_hint">Search for a city</string>
+    <string name="search_close">Close search</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_no_results">No cities found</string>
+    <string name="cities_empty_title">No cities yet</string>
+    <string name="cities_empty_message">Search for a city to see its forecast. It will stay here so you can check it again later.</string>
+    <string name="city_delete">Delete city</string>
+
+    <string name="navigate_back">Navigate back</string>
+    <string name="high_low">H: %1$s  L: %2$s</string>
+    <string name="feels_like">Feels like</string>
+    <string name="humidity">Humidity</string>
+    <string name="wind">Wind</string>
+    <string name="wind_speed">%1$d km/h</string>
+    <string name="percentage">%1$d%%</string>
+    <string name="hourly_forecast">Hourly forecast</string>
+    <string name="daily_forecast">%1$d-day forecast</string>
+    <string name="now">Now</string>
+    <string name="today">Today</string>
+    <string name="retry">Try again</string>
+    <string name="updated_ago">Updated %1$s</string>
+    <plurals name="minutes_ago">
+        <item quantity="one">%d minute ago</item>
+        <item quantity="other">%d minutes ago</item>
+    </plurals>
+    <plurals name="hours_ago">
+        <item quantity="one">%d hour ago</item>
+        <item quantity="other">%d hours ago</item>
+    </plurals>
+    <plurals name="days_ago">
+        <item quantity="one">%d day ago</item>
+        <item quantity="other">%d days ago</item>
+    </plurals>
+
+    <string name="error_network">No internet connection</string>
+    <string name="error_generic">Something went wrong</string>
+
+    <string name="condition_clear">Clear</string>
+    <string name="condition_mainly_clear">Mostly clear</string>
+    <string name="condition_partly_cloudy">Partly cloudy</string>
+    <string name="condition_overcast">Overcast</string>
+    <string name="condition_fog">Fog</string>
+    <string name="condition_drizzle">Drizzle</string>
+    <string name="condition_freezing_drizzle">Freezing drizzle</string>
+    <string name="condition_rain">Rain</string>
+    <string name="condition_freezing_rain">Freezing rain</string>
+    <string name="condition_rain_showers">Rain showers</string>
+    <string name="condition_snow">Snow</string>
+    <string name="condition_snow_showers">Snow showers</string>
+    <string name="condition_thunderstorm">Thunderstorm</string>
+    <string name="condition_thunderstorm_hail">Thunderstorm with hail</string>
+    <string name="condition_unknown">Unknown</string>
+</resources>
