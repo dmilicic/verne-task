@@ -6,7 +6,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import javax.inject.Inject
 
-class RefreshForecastsUseCase @Inject constructor(
+class RefreshAllForecastsUseCase @Inject constructor(
     private val cityRepository: CityRepository,
     private val refreshForecast: RefreshForecastUseCase,
 ) {

@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.hilt.work.HiltWorker
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.dmilicic.weather.domain.usecase.RefreshForecastsUseCase
+import com.dmilicic.weather.domain.usecase.RefreshAllForecastsUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.io.IOException
@@ -13,7 +13,7 @@ import java.io.IOException
 class ForecastSyncWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
-    private val refreshSavedForecasts: RefreshForecastsUseCase,
+    private val refreshSavedForecasts: RefreshAllForecastsUseCase,
 ) : CoroutineWorker(context, params) {
 
     // Forced because runs land right around the 15 minute mark, and a cache that is a few seconds

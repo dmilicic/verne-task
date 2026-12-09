@@ -7,8 +7,10 @@ import com.dmilicic.weather.domain.model.AnalyticsScreen
 import com.dmilicic.weather.domain.model.City
 import com.dmilicic.weather.domain.model.CityClickSource
 import com.dmilicic.weather.domain.usecase.DeleteCityUseCase
-import com.dmilicic.weather.domain.usecase.ObserveSavedCitiesUseCase
-import com.dmilicic.weather.domain.usecase.RefreshForecastsUseCase
+import com.dmilicic.weather.domain.usecase.ObserveCitiesUseCase
+import com.dmilicic.weather.domain.usecase.ObserveCurrentWeatherUseCase
+import com.dmilicic.weather.domain.usecase.ObserveStaleForecastsUseCase
+import com.dmilicic.weather.domain.usecase.RefreshAllForecastsUseCase
 import com.dmilicic.weather.domain.usecase.SaveCityUseCase
 import com.dmilicic.weather.domain.usecase.SearchCitiesUseCase
 import com.dmilicic.weather.domain.usecase.TrackEventUseCase
@@ -32,11 +34,13 @@ import javax.inject.Inject
 
 @HiltViewModel
 class CitiesViewModel @Inject constructor(
-    observeSavedCities: ObserveSavedCitiesUseCase,
+    observeCities: ObserveCitiesUseCase,
+    observeCurrentWeather: ObserveCurrentWeatherUseCase,
+    observeStaleForecasts: ObserveStaleForecastsUseCase,
     private val searchCities: SearchCitiesUseCase,
     private val saveCity: SaveCityUseCase,
     private val deleteCity: DeleteCityUseCase,
-    private val refreshSavedForecasts: RefreshForecastsUseCase,
+    private val refreshSavedForecasts: RefreshAllForecastsUseCase,
     private val trackEvent: TrackEventUseCase,
     trackTimeToInteractive: TrackTimeToInteractiveUseCase,
 ) : ViewModel() {
@@ -47,8 +51,21 @@ class CitiesViewModel @Inject constructor(
     private var refreshJob: Job? = null
 
     val uiState: StateFlow<CitiesUiState> =
-        combine(observeSavedCities(), isRefreshing, message) { cities, isRefreshing, message ->
-            CitiesUiState(isLoading = false, cities = cities, isRefreshing = isRefreshing, message = message)
+        combine(
+            observeCities(),
+            observeCurrentWeather(),
+            observeStaleForecasts(),
+            isRefreshing,
+            message,
+        ) { cities, weatherByCity, staleForecasts, isRefreshing, message ->
+            CitiesUiState(
+                isLoading = false,
+                // associateWith keeps the cities in the order they came in
+                cities = cities.associateWith { weatherByCity[it.id] },
+                updatedAgo = cities.mapNotNull { city -> staleForecasts[city.id]?.let { city to it } }.toMap(),
+                isRefreshing = isRefreshing,
+                message = message,
+            )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CitiesUiState())
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)

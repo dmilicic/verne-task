@@ -156,12 +156,14 @@ private fun CitiesContent(
                 ),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                items(uiState.cities, key = { it.city.id }) { savedCity ->
+                items(uiState.cities.entries.toList(), key = { it.key.id }) { (city, weather) ->
                     SavedCityItem(
-                        savedCity = savedCity,
+                        city = city,
+                        weather = weather,
+                        updatedAgo = uiState.updatedAgo[city],
                         isRefreshing = uiState.isRefreshing,
-                        onClick = { onCityClick(savedCity.city) },
-                        onDelete = { onDeleteCity(savedCity.city.id) },
+                        onClick = { onCityClick(city) },
+                        onDelete = { onDeleteCity(city.id) },
                         modifier = Modifier.animateItem(),
                     )
                 }

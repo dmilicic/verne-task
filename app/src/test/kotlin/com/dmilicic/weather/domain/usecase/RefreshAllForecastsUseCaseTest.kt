@@ -17,14 +17,14 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset
 
-class RefreshForecastsUseCaseTest {
+class RefreshAllForecastsUseCaseTest {
 
     private val now = Instant.parse("2026-12-07T10:00:00Z")
 
     private val cityRepository: CityRepository = mockk()
     private val forecastRepository: ForecastRepository = mockk(relaxUnitFun = true)
 
-    private val refreshSavedForecasts = RefreshForecastsUseCase(
+    private val refreshSavedForecasts = RefreshAllForecastsUseCase(
         cityRepository = cityRepository,
         refreshForecast = RefreshForecastUseCase(
             cityRepository = cityRepository,

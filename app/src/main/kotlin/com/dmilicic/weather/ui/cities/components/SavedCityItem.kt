@@ -27,7 +27,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dmilicic.weather.R
-import com.dmilicic.weather.domain.model.SavedCity
+import com.dmilicic.weather.domain.model.City
+import com.dmilicic.weather.domain.model.CurrentWeather
 import com.dmilicic.weather.ui.common.PlaceholderBlock
 import com.dmilicic.weather.ui.common.WeatherConditionIcon
 import com.dmilicic.weather.ui.common.asTemperature
@@ -40,7 +41,9 @@ import java.time.Duration
 
 @Composable
 fun SavedCityItem(
-    savedCity: SavedCity,
+    city: City,
+    weather: CurrentWeather?,
+    updatedAgo: Duration?,
     isRefreshing: Boolean,
     onClick: () -> Unit,
     onDelete: () -> Unit,
@@ -63,12 +66,12 @@ fun SavedCityItem(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = savedCity.city.name,
+                        text = city.name,
                         style = MaterialTheme.typography.titleLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    savedCity.city.subtitle?.let {
+                    city.subtitle?.let {
                         Text(
                             text = it,
                             style = MaterialTheme.typography.bodyMedium,
@@ -78,7 +81,6 @@ fun SavedCityItem(
                         )
                     }
                 }
-                val weather = savedCity.currentWeather
                 when {
                     weather != null -> {
                         WeatherConditionIcon(
@@ -92,7 +94,6 @@ fun SavedCityItem(
                                 style = MaterialTheme.typography.headlineMedium,
                             )
                             // Hidden while refreshing, the old weather is about to be replaced
-                            val updatedAgo = savedCity.updatedAgo
                             if (updatedAgo != null && !isRefreshing) {
                                 Text(
                                     text = updatedAgo.asTimeAgo(),
@@ -144,7 +145,9 @@ private fun DeleteBackground() {
 private fun SavedCityItemPreview() {
     PreviewTheme {
         SavedCityItem(
-            savedCity = PreviewData.savedCities.first(),
+            city = PreviewData.zagreb,
+            weather = PreviewData.current,
+            updatedAgo = null,
             isRefreshing = false,
             onClick = {},
             onDelete = {},
@@ -157,7 +160,9 @@ private fun SavedCityItemPreview() {
 private fun SavedCityItemStalePreview() {
     PreviewTheme {
         SavedCityItem(
-            savedCity = PreviewData.savedCities.first().copy(updatedAgo = Duration.ofHours(3)),
+            city = PreviewData.zagreb,
+            weather = PreviewData.current,
+            updatedAgo = Duration.ofHours(3),
             isRefreshing = false,
             onClick = {},
             onDelete = {},
@@ -170,7 +175,9 @@ private fun SavedCityItemStalePreview() {
 private fun SavedCityItemLoadingPreview() {
     PreviewTheme {
         SavedCityItem(
-            savedCity = PreviewData.savedCities.last(),
+            city = PreviewData.newYork,
+            weather = null,
+            updatedAgo = null,
             isRefreshing = true,
             onClick = {},
             onDelete = {},
@@ -183,7 +190,9 @@ private fun SavedCityItemLoadingPreview() {
 private fun SavedCityItemWithoutWeatherPreview() {
     PreviewTheme {
         SavedCityItem(
-            savedCity = PreviewData.savedCities.last(),
+            city = PreviewData.newYork,
+            weather = null,
+            updatedAgo = null,
             isRefreshing = false,
             onClick = {},
             onDelete = {},

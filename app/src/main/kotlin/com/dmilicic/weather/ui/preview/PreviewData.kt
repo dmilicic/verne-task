@@ -4,7 +4,6 @@ import com.dmilicic.weather.domain.model.City
 import com.dmilicic.weather.domain.model.CurrentWeather
 import com.dmilicic.weather.domain.model.DailyForecast
 import com.dmilicic.weather.domain.model.HourlyForecast
-import com.dmilicic.weather.domain.model.SavedCity
 import com.dmilicic.weather.domain.model.WeatherCondition
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -32,13 +31,13 @@ object PreviewData {
         isDay = true,
     )
 
-    val savedCities = listOf(
-        SavedCity(zagreb, current),
-        SavedCity(
-            City(2643743, "London", "England", "United Kingdom", 51.50853, -0.12574),
-            current.copy(temperature = 9.0, condition = WeatherCondition.RAIN),
-        ),
-        SavedCity(City(5128581, "New York", "New York", "United States", 40.71427, -74.00597), null),
+    val london = City(2643743, "London", "England", "United Kingdom", 51.50853, -0.12574)
+    val newYork = City(5128581, "New York", "New York", "United States", 40.71427, -74.00597)
+
+    val savedCities: Map<City, CurrentWeather?> = mapOf(
+        zagreb to current,
+        london to current.copy(temperature = 9.0, condition = WeatherCondition.RAIN),
+        newYork to null,
     )
 
     val nightCurrent = current.copy(
