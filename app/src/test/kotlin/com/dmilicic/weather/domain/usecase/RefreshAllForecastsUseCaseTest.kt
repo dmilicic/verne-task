@@ -24,7 +24,7 @@ class RefreshAllForecastsUseCaseTest {
     private val cityRepository: CityRepository = mockk()
     private val forecastRepository: ForecastRepository = mockk(relaxUnitFun = true)
 
-    private val refreshSavedForecasts = RefreshAllForecastsUseCase(
+    private val refreshAllForecasts = RefreshAllForecastsUseCase(
         cityRepository = cityRepository,
         refreshForecast = RefreshForecastUseCase(
             cityRepository = cityRepository,
@@ -43,7 +43,7 @@ class RefreshAllForecastsUseCaseTest {
 
     @Test
     fun `refreshes the forecast of every saved city`() = runTest {
-        val result = refreshSavedForecasts()
+        val result = refreshAllForecasts()
 
         assertTrue(result.isSuccess)
         coVerify { forecastRepository.refreshForecast(zagreb) }
@@ -54,7 +54,7 @@ class RefreshAllForecastsUseCaseTest {
     fun `keeps refreshing other cities when one of them fails`() = runTest {
         coEvery { forecastRepository.refreshForecast(zagreb) } throws IOException("timeout")
 
-        val result = refreshSavedForecasts()
+        val result = refreshAllForecasts()
 
         assertTrue(result.exceptionOrNull() is IOException)
         coVerify { forecastRepository.refreshForecast(split) }
@@ -64,7 +64,7 @@ class RefreshAllForecastsUseCaseTest {
     fun `skips cities whose cached forecast is still fresh`() = runTest {
         coEvery { forecastRepository.getLastUpdated(zagreb.id) } returns now - Duration.ofMinutes(5)
 
-        refreshSavedForecasts()
+        refreshAllForecasts()
 
         coVerify(exactly = 0) { forecastRepository.refreshForecast(zagreb) }
         coVerify { forecastRepository.refreshForecast(split) }
@@ -74,7 +74,7 @@ class RefreshAllForecastsUseCaseTest {
     fun `force refreshes every city even when the cache is fresh`() = runTest {
         coEvery { forecastRepository.getLastUpdated(any()) } returns now - Duration.ofMinutes(5)
 
-        val result = refreshSavedForecasts(force = true)
+        val result = refreshAllForecasts(force = true)
 
         assertTrue(result.isSuccess)
         coVerify { forecastRepository.refreshForecast(zagreb) }
@@ -85,7 +85,7 @@ class RefreshAllForecastsUseCaseTest {
     fun `succeeds when there are no saved cities`() = runTest {
         coEvery { cityRepository.getCities() } returns emptyList()
 
-        val result = refreshSavedForecasts()
+        val result = refreshAllForecasts()
 
         assertTrue(result.isSuccess)
         coVerify(exactly = 0) { forecastRepository.refreshForecast(any()) }

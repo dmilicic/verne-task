@@ -40,7 +40,7 @@ class CitiesViewModel @Inject constructor(
     private val searchCities: SearchCitiesUseCase,
     private val saveCity: SaveCityUseCase,
     private val deleteCity: DeleteCityUseCase,
-    private val refreshSavedForecasts: RefreshAllForecastsUseCase,
+    private val refreshAllForecasts: RefreshAllForecastsUseCase,
     private val trackEvent: TrackEventUseCase,
     trackTimeToInteractive: TrackTimeToInteractiveUseCase,
 ) : ViewModel() {
@@ -119,7 +119,7 @@ class CitiesViewModel @Inject constructor(
         if (refreshJob?.isActive == true) return
         refreshJob = viewModelScope.launch {
             isRefreshing.value = true
-            refreshSavedForecasts().onFailure { message.value = it.toErrorMessage() }
+            refreshAllForecasts().onFailure { message.value = it.toErrorMessage() }
             isRefreshing.value = false
         }
     }

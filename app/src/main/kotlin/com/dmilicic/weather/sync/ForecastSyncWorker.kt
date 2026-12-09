@@ -13,13 +13,13 @@ import java.io.IOException
 class ForecastSyncWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
-    private val refreshSavedForecasts: RefreshAllForecastsUseCase,
+    private val refreshAllForecasts: RefreshAllForecastsUseCase,
 ) : CoroutineWorker(context, params) {
 
     // Forced because runs land right around the 15 minute mark, and a cache that is a few seconds
     // younger than that would be skipped until the next run
     override suspend fun doWork(): Result =
-        refreshSavedForecasts(force = true).fold(
+        refreshAllForecasts(force = true).fold(
             onSuccess = { Result.success() },
             // A network error is worth another try, anything else would just fail again
             onFailure = { if (it is IOException) Result.retry() else Result.failure() },
