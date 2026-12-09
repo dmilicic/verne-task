@@ -29,7 +29,7 @@ The build uses AGP 9.5, which older Android Studio versions can't sync. It needs
 - **Async:** Coroutines and Flow throughout, collected with `collectAsStateWithLifecycle`, and `LifecycleStartEffect` for refreshing when a screen is shown.
 - **Background work:** WorkManager periodic sync with a network constraint, initialized on demand with Hilt's worker factory.
 - **Time:** `java.time` with an injected `Clock`, and `kotlin.time.TimeSource` for measuring durations. Tests use a fixed `Clock` and a `TestTimeSource` they move forward by hand.
-- **Testing:** JUnit, MockK, Turbine and kotlinx-coroutines-test, covering the use cases, repositories and the network interceptor.
+- **Testing:** JUnit, MockK, Turbine and kotlinx-coroutines-test, covering the use cases, ViewModels, repositories and the network interceptor.
 
 ## Architecture
 
